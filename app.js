@@ -6,6 +6,14 @@ const exphbs = require('express-handlebars');
 // instantiate express
 const app = express();
 
+const compression = require('compression');
+app.use(compression());
+app.use(express.static('public', {
+  maxAge: '1y',
+  immutable: true
+}));
+
+
 const PORT = 3000;
 
 // configure express to use handlebars as templating engine
