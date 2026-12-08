@@ -1,39 +1,308 @@
-/* 
-translate in inglish: 
-Shop container and responsive grid (Task 7) */
-.shop-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
+/* Theme tokens: colours, fonts, spacing, and sketch borders stored in :root
+   Токены темы: цвета, шрифты, отступы и рамки в стиле тетради хранятся в :root */
+:root {
+  --color-paper: #faf7ef;
+  --color-surface: #fffdf8;
+  --color-grid-line: rgba(164, 158, 140, 0.25);
+  --color-grid-major: rgba(145, 138, 118, 0.34);
+  --color-ink: #1d1c1a;
+  --color-ink-muted: #4b4840;
+  --color-accent: #f4dc84;
+  --color-accent-hover: #eacc63;
+  --color-success-bg: #c5e5b4;
+  --color-success-ink: #1a4d18;
+  --color-footer-bg: #1f1e1c;
+  --color-footer-text: #faf7ef;
+
+  --font-sans: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, 'Courier New', monospace;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.6rem;
+  --text-2xl: 2.1rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --border-ink: 2px solid var(--color-ink);
+  --border-ink-thin: 1.5px solid var(--color-ink);
+  --shadow-sketch-sm: 2px 2px 0 var(--color-ink);
+  --shadow-sketch: 4px 4px 0 var(--color-ink);
+}
+
+/* Flex column layout keeps the footer at the bottom; CSS gradients draw the graph-paper grid with zero images
+   Flex-колонка прижимает футер книзу; клетчатый фон рисуется чистыми CSS-градиентами без картинок */
+.notebook-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, var(--color-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+.site-main {
+  flex: 1 0 auto;
+  padding: var(--space-4) 0 var(--space-5);
+}
+
+/* Clear focus ring for keyboard-only navigation
+   Заметная рамка фокуса для навигации только с клавиатуры */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* Skip link stays hidden off-screen until the user presses Tab
+   Ссылка перехода к контенту скрыта за экраном, пока пользователь не нажмёт Tab */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-3);
+  z-index: 1050;
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-sketch-sm);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* Sticky top header with slight transparency so the notebook grid shows gently underneath
+   Липкая шапка с лёгкой полупрозрачностью, чтобы под ней слегка просвечивала клеточка */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background-color: rgba(250, 247, 239, 0.94);
+  backdrop-filter: blur(4px);
+  border-bottom: var(--border-ink);
+}
+
+.notebook-nav {
+  padding: var(--space-2) 0;
+}
+
+.notebook-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--color-ink);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.notebook-brand:hover {
+  color: var(--color-ink);
+}
+
+.brand-icon {
+  flex-shrink: 0;
+}
+
+.notebook-link {
+  color: var(--color-ink);
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s ease;
+}
+
+.notebook-link:hover {
+  color: var(--color-ink);
+  background-color: rgba(244, 220, 132, 0.45);
+}
+
+.notebook-link.active {
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.nav-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.nav-toggler {
+  padding: 0.35rem 0.55rem;
+  line-height: 1;
+}
+
+.nav-toggler:focus {
+  box-shadow: none;
+}
+
+/* Reusable hand-drawn button style with offset ink shadow on hover
+   Переиспользуемый стиль кнопок с чернильной обводкой и тенью при наведении */
+.btn-sketch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.btn-sketch:hover {
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-sketch-sm);
+}
+
+.btn-sketch:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.btn-sketch--accent {
+  background-color: var(--color-accent);
+  border-width: 2px;
+}
+
+.btn-sketch--accent:hover,
+.btn-sketch--accent.is-active {
+  background-color: var(--color-accent-hover);
+  color: var(--color-ink);
+}
+
+.btn-sketch--dark {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+.btn-sketch--dark:hover {
+  background-color: #33312d;
+  color: var(--color-paper);
+}
+
+/* Page headers and framed paper panels used across sections
+   Заголовки страниц и бумажные панели с чернильной рамкой для секций */
+.page-header {
+  margin-bottom: var(--space-4);
+}
+
+.page-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  margin-bottom: var(--space-2);
+  background-color: var(--color-accent);
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-sm);
+}
+
+.page-title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
+}
+
+.page-lead {
+  color: var(--color-ink-muted);
+  max-width: 65ch;
+  margin-bottom: 0;
+}
+
+.sketch-panel {
+  background-color: var(--color-surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sketch);
+}
+
+.sketch-panel--accent {
+  background-color: var(--color-accent);
+}
+
+/* Responsive product catalogue grid: auto-fits columns from 1 on mobile to 3-4 on desktop
+   Адаптивная сетка каталога: сама перестраивается от 1 колонки на мобильном до 3-4 на десктопе */
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
 }
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: var(--space-4);
 }
 
-/* Карточка товара */
 .product-card {
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  background-color: var(--color-surface);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-sketch-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-sketch);
+}
+
+.product-card__media {
+  display: block;
+  border-bottom: var(--border-ink-thin);
+  background-color: var(--color-paper);
 }
 
 .product-card__image {
   width: 100%;
-  height: 200px;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
 }
@@ -41,100 +310,167 @@ Shop container and responsive grid (Task 7) */
 .product-card__body {
   display: flex;
   flex-direction: column;
-  flex-grow: 1;
-  padding: 1.25rem;
+  flex: 1 1 auto;
+  padding: var(--space-3);
 }
 
 .product-card__category {
-  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #64748b;
-  margin: 0 0 0.5rem 0;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-1);
 }
 
 .product-card__title {
-  font-size: 1.2rem;
-  margin: 0 0 0.5rem 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin-bottom: var(--space-1);
 }
 
 .product-card__title a {
+  color: var(--color-ink);
   text-decoration: none;
-  color: #0f172a;
 }
 
-.product-card__description {
-  font-size: 0.95rem;
-  color: #475569;
-  margin-bottom: 1rem;
+.product-card__title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.product-card__spec {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-3);
   flex-grow: 1;
 }
 
 .product-card__price {
+  font-family: var(--font-mono);
   font-size: 1.15rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin: 0 0 1rem 0;
-}
-
-.btn-add-cart {
-  background-color: #2563eb;
-  color: #ffffff;
-  border: none;
-  border-radius: 6px;
-  padding: 0.65rem 1rem;
-  font-size: 0.95rem;
   font-weight: 600;
-  cursor: pointer;
+  margin-bottom: var(--space-3);
 }
 
-.btn-add-cart:hover {
-  background-color: #1d4ed8;
-}
-
+/* Live confirmation message below "Add to Cart" buttons (green highlight only when text appears)
+   Живое уведомление под кнопкой «Add to Cart» (зелёный фон появляется только когда есть текст) */
 .cart-feedback {
-  font-size: 0.85rem;
-  color: #16a34a;
-  margin-top: 0.5rem;
-  min-height: 1.2em;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-success-ink);
+  min-height: 1.5rem;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  border-radius: var(--radius-sm);
 }
 
-/* Пункт 7: Адаптивная сетка (Responsive Grid) и карточки товаров */
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1.5rem;
-  padding: 1rem 0;
+.cart-feedback:not(:empty) {
+  background-color: var(--color-success-bg);
+  border: 1px solid var(--color-success-ink);
+  padding: 0.25rem 0.5rem;
 }
 
-.product-card {
-  background-color: #ffffff;
-  border: 1px solid #dcdcdc;
-  border-radius: 8px;
-  padding: 1.25rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+/* Shopping cart item rows and total bar generated by cart.js
+   Строки товаров и итоговая панель корзины, которые рендерит cart.js */
+.cart-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-4);
   display: flex;
   flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cart-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--color-surface);
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-md);
+}
+
+.cart-item-details {
+  flex: 1 1 180px;
+}
+
+.cart-summary {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-accent);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
 }
 
-.product-card img {
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-  margin-bottom: 0.75rem;
+/* High-contrast charcoal footer matching the project wireframes
+   Контрастный тёмно-графитовый футер по ваерфреймам проекта */
+.site-footer {
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  border-top: var(--border-ink);
+  padding: var(--space-4) 0;
+  margin-top: auto;
 }
 
-.product-card button {
-  padding: 0.6rem 1rem;
-  background-color: #005b5e;
-  color: #ffffff;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: bold;
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: 0;
+  margin: 0;
 }
 
-.product-card button:hover {
-  background-color: #004245;
+.site-footer a {
+  color: var(--color-footer-text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.site-footer a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-meta {
+  font-size: var(--text-sm);
+  color: #ddd8cc;
+}
+
+/* Narrow mobile screens (320px-379px): tighten brand and cart button so the top bar never wraps
+   Узкие мобильные экраны (320px-379px): чуть уменьшаем логотип и кнопку корзины, чтобы шапка помещалась в одну строку */
+@media (max-width: 379px) {
+  .notebook-brand {
+    font-size: 0.98rem;
+    gap: 0.35rem;
+  }
+
+  .nav-cart-btn {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Tablet and desktop (>= 768px): scale up headings and vertical spacing
+   Планшеты и десктоп (>= 768px): увеличиваем заголовки и вертикальные отступы */
+@media (min-width: 768px) {
+  .site-main {
+    padding: var(--space-5) 0;
+  }
+
+  .page-title {
+    font-size: var(--text-2xl);
+  }
+
+  .notebook-brand {
+    font-size: 1.25rem;
+  }
 }

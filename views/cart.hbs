@@ -1,8 +1,11 @@
-<main>
-  <h1>Your cart</h1>
-  <div id="cart-items"></div>
-</main>
+{{!-- Shopping cart page: cart.js fills #cart-items using localStorage and /api/products
+      Страница корзины: cart.js заполняет блок #cart-items данными из localStorage и /api/products --}}
+<div class="container">
+  <header class="page-header">
+    <p class="page-kicker">Your Bag</p>
+    <h1 class="page-title">Your Shopping Cart</h1>
+    <p class="page-lead">Adjust quantities or proceed to our safe demo checkout.</p>
+  </header>
 
-{{!-- because the cart is stored in the browser, 
-not on the server. cart.js finds id="cart-items" 
-and builds the cart’s HTML inside it. --}}
+  <div id="cart-items"></div>
+</div>

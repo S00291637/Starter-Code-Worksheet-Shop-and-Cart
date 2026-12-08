@@ -1,82 +1,88 @@
-// cart.js - a simple shopping cart that lives in the browser's localStorage.
-//
-// The cart is saved as a list of { id, qty } objects, for example:
-//   [ { "id": "1", "qty": 2 }, { "id": "4", "qty": 1 } ]
-// Only ids and quantities are stored. Names, prices and images are looked
-// up from /api/products, so they always match products.json.
-//
-// You do NOT need to change this file to style your cart.
-// To change how a cart row looks, edit cartItemHTML() and cartSummaryHTML()
-// below, or just style the class names they use in your CSS.
+// Client-side shopping cart stored in browser localStorage.
+// Only product IDs and quantities are saved locally; prices and names come from /api/products.
+// Клиентская корзина, сохраняемая в localStorage браузера.
+// Локально хранятся только ID и количество; актуальные цены и названия подгружаются с /api/products.
 
 const CART_KEY = 'cart';
 
-// ---------- HTML templates: change these to restyle the cart page ----------
-
-// HTML for one row in the cart. "product" comes from products.json.
+// Build HTML markup for a single cart row on /cart
+// Создаёт HTML-разметку для одной строки товара на странице /cart
 function cartItemHTML(product, qty) {
   return `
     <li class="cart-item">
-      <img src="${product.image}" alt="" width="80" height="80">
+      <img src="${product.image}" alt="" width="80" height="60">
       <div class="cart-item-details">
-        <a href="/product/${product.id}">${product.name}</a>
-        <p class="price">${euro(product.price)} each</p>
+        <a href="/product/${product.id}" class="fw-bold text-dark">${product.name}</a>
+        <p class="mb-0 text-muted">${euro(product.price)} each</p>
       </div>
-      <label for="qty-${product.id}">Quantity</label>
-      <input type="number" id="qty-${product.id}" min="1" max="99"
-             value="${qty}" data-qty="${product.id}">
-      <p class="line-total">${euro(product.price * qty)}</p>
-      <button type="button" data-remove="${product.id}">
+      <div class="d-flex align-items-center gap-2">
+        <label for="qty-${product.id}" class="mb-0">Qty</label>
+        <input type="number" id="qty-${product.id}" class="form-control form-control-sm"
+               style="width: 4.5rem" min="1" max="99"
+               value="${qty}" data-qty="${product.id}">
+      </div>
+      <p class="mb-0 fw-bold">${euro(product.price * qty)}</p>
+      <button type="button" class="btn-sketch" data-remove="${product.id}">
         Remove <span class="visually-hidden">${product.name}</span>
       </button>
     </li>`;
 }
 
-// HTML for the total at the bottom of the cart
+// Build HTML markup for the cart total and action buttons
+// Создаёт итоговую панель корзины с общей суммой и кнопками действий
 function cartSummaryHTML(total) {
   return `
     <div class="cart-summary">
-      <p>Total: <strong>${euro(total)}</strong></p>
-      <a href="/checkout" class="checkout-link">Go to checkout</a>
+      <p class="mb-0 fs-5">Total: <strong>${euro(total)}</strong></p>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn-sketch" data-clear-cart>Clear Cart</button>
+        <a href="/checkout" class="btn-sketch btn-sketch--dark">Proceed to Checkout &rarr;</a>
+      </div>
     </div>`;
 }
 
-// HTML shown when the cart has nothing in it
+// Message displayed when the cart has no items
+// Сообщение, которое показывается при пустой корзине
 function emptyCartHTML() {
-  return `<p>Your cart is empty. <a href="/shop">Visit the shop</a></p>`;
+  return `
+    <div class="sketch-panel">
+      <p class="mb-3">Your cart is currently empty.</p>
+      <a href="/shop" class="btn-sketch btn-sketch--accent">Browse the Shop &rarr;</a>
+    </div>`;
 }
 
-// ---------- reading and saving the cart ----------
-
-// get the cart from localStorage (an empty list if nothing is saved yet)
+// Read the cart array from localStorage (return an empty array if storage is empty or corrupted)
+// Читаем массив корзины из localStorage (если данных нет или JSON сломан — возвращаем пустой массив)
 function getCart() {
   try {
     return JSON.parse(localStorage.getItem(CART_KEY)) || [];
   } catch (error) {
-    // the saved data was broken, so start again with an empty cart
     return [];
   }
 }
 
-// save the cart to localStorage and update the count in the nav
+// Save the updated cart to localStorage and refresh the header badge
+// Сохраняем обновлённую корзину в localStorage и обновляем счётчик в шапке
 function saveCart(cart) {
   localStorage.setItem(CART_KEY, JSON.stringify(cart));
   updateCartCount();
 }
 
-// add one of a product (or more, if qty is given)
+// Add a product to the cart or increase its quantity if it is already there
+// Добавляем товар в корзину или увеличиваем количество, если он уже добавлен
 function addToCart(id, qty = 1) {
   const cart = getCart();
   const item = cart.find((i) => i.id === id);
   if (item) {
-    item.qty += qty; // already in the cart: increase the quantity
+    item.qty += qty;
   } else {
-    cart.push({ id: id, qty: qty }); // not in the cart yet: add it
+    cart.push({ id: id, qty: qty });
   }
   saveCart(cart);
 }
 
-// change the quantity of a product that is already in the cart
+// Update the quantity for an item that is already in the cart
+// Обновляем количество для товара, который уже есть в корзине
 function setQuantity(id, qty) {
   const cart = getCart();
   const item = cart.find((i) => i.id === id);
@@ -86,39 +92,45 @@ function setQuantity(id, qty) {
   }
 }
 
-// take a product out of the cart completely
+// Remove one product completely from the cart
+// Полностью удаляем выбранный товар из корзины
 function removeFromCart(id) {
   const cart = getCart().filter((i) => i.id !== id);
   saveCart(cart);
 }
 
-// empty the whole cart (useful after checkout)
+// Clear every item from the cart
+// Очищаем всю корзину целиком
 function clearCart() {
   saveCart([]);
 }
 
-// total number of items, e.g. 2 coffees + 1 mug = 3
+// Count total item units across the whole cart (e.g. 2 coffees + 1 mug = 3)
+// Считаем общее количество единиц товара в корзине (например, 2 кофе + 1 кружка = 3)
 function cartCount() {
   return getCart().reduce((sum, i) => sum + i.qty, 0);
 }
 
-// ---------- updating the page ----------
-
-// format a number as euro, e.g. 12.5 -> "€12.50"
+// Format a number as euro currency (e.g. 12.5 -> "€12.50")
+// Форматируем число в цену в евро (например, 12.5 -> "€12.50")
 function euro(amount) {
   return '€' + Number(amount).toFixed(2);
 }
 
-// put the item count into every element with data-cart-count
+// Write the current item count into every element with [data-cart-count]
+// Записываем текущее количество товаров во все элементы с атрибутом [data-cart-count]
 function updateCartCount() {
   document.querySelectorAll('[data-cart-count]').forEach((el) => {
     el.textContent = cartCount();
   });
 }
 
-// build the cart page from what is in localStorage
+// Fetch the product list from /api/products and render the cart inside #cart-items
+// Запрашиваем каталог с /api/products и отрисовываем корзину внутри #cart-items
 async function renderCart() {
   const container = document.getElementById('cart-items');
+  if (!container) return;
+
   const cart = getCart();
 
   if (cart.length === 0) {
@@ -126,7 +138,6 @@ async function renderCart() {
     return;
   }
 
-  // get the full product details from the server
   const response = await fetch('/api/products');
   const products = await response.json();
 
@@ -143,34 +154,42 @@ async function renderCart() {
   container.innerHTML = `<ul class="cart-list">${rows}</ul>` + cartSummaryHTML(total);
 }
 
-// ---------- listening for clicks and changes ----------
-
-// one click listener for the whole page. It checks what was clicked.
+// Use one click listener on document to handle Add, Remove, and Clear buttons dynamically
+// Один обработчик кликов на document (делегирование) для кнопок добавления, удаления и очистки
 document.addEventListener('click', (event) => {
-  // an "Add to cart" button
   const addButton = event.target.closest('[data-add-to-cart]');
   if (addButton) {
     const id = addButton.dataset.addToCart;
     addToCart(id);
-    // show a message near the button (screen readers read it out too)
-    const message = addButton.parentElement.querySelector('[data-cart-message]')
-                 || document.querySelector('[data-cart-message]');
+
+    // Show confirmation text so both sighted users and screen readers (aria-live) get feedback
+    // Выводим сообщение-подтверждение, которое также озвучит скринридер через aria-live
+    const message =
+      addButton.parentElement.querySelector('[data-cart-message]') ||
+      document.querySelector('[data-cart-message]');
     if (message) {
       const card = addButton.closest('article');
-      const name = card ? card.querySelector('h1, h2').textContent : 'Item';
-      message.textContent = `Added ${name} to your cart.`;
+      const heading = card ? card.querySelector('h1, h2') : null;
+      const name = heading ? heading.textContent.trim() : 'Item';
+      message.textContent = `Added ${name} to your cart!`;
     }
   }
 
-  // a "Remove" button on the cart page
   const removeButton = event.target.closest('[data-remove]');
   if (removeButton) {
     removeFromCart(removeButton.dataset.remove);
     renderCart();
   }
+
+  const clearButton = event.target.closest('[data-clear-cart]');
+  if (clearButton) {
+    clearCart();
+    renderCart();
+  }
 });
 
-// a quantity box on the cart page was changed
+// Update totals when a quantity input changes and return keyboard focus to that input
+// Пересчитываем сумму при изменении количества и возвращаем фокус клавиатуры в поле ввода
 document.addEventListener('change', async (event) => {
   if (event.target.matches('[data-qty]')) {
     const id = event.target.dataset.qty;
@@ -181,13 +200,13 @@ document.addEventListener('change', async (event) => {
       removeFromCart(id);
     }
     await renderCart();
-    // redrawing the cart replaces the box, so put keyboard focus back on it
     const box = document.getElementById('qty-' + id);
     if (box) box.focus();
   }
 });
 
-// when the page first loads
+// Run on page load to sync the navbar badge and draw the cart if we are on /cart
+// Запускается при загрузке страницы: обновляет счётчик в шапке и рисует корзину на /cart
 updateCartCount();
 if (document.getElementById('cart-items')) {
   renderCart();

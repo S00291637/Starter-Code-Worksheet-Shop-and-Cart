@@ -1,4 +1,11 @@
 {
+  "name": "bean-and-brew",
+  "version": "1.0.0",
+  "description": "Bean & Brew — Responsive mobile-first specialty coffee and brewing gear web store (ATU Sligo Web Design & Development 2026)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
   "dependencies": {
     "express": "^5.2.1",
     "express-handlebars": "^9.0.1"

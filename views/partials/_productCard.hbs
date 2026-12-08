@@ -1,10 +1,23 @@
+{{!-- Reusable product card used in the shop grid and home showcase
+      Переиспользуемая карточка товара для сетки магазина и витрины на главной --}}
 <article class="product-card">
-  <img src="{{image}}" alt="{{alt}}" width="300">
-  <h2><a href="/product/{{id}}">{{name}}</a></h2>
-  <p>Product ID: {{id}}</p>
-  <h2>Category: {{category}}</h2>
-  {{!-- note euro is a helper function that formats the price as a euro currency string --}}
-  <p class="price">Price: {{euro price}}</p>
-  <button type="button" data-add-to-cart="{{id}}">Add to cart</button>
-  <p data-cart-message aria-live="polite"></p>
+  <a class="product-card__media" href="/product/{{id}}">
+    <img class="product-card__image" src="{{image}}" alt="{{alt}}" width="400" height="300" loading="lazy">
+  </a>
+
+  <div class="product-card__body">
+    <p class="product-card__category">{{category}}</p>
+    <h2 class="product-card__title">
+      <a href="/product/{{id}}">{{name}}</a>
+    </h2>
+    <p class="product-card__spec">{{shortSpec}}</p>
+    <p class="product-card__price">{{euro price}}</p>
+
+    {{!-- data-add-to-cart is picked up by cart.js; aria-live announces the update to screen readers
+          Атрибут data-add-to-cart обрабатывает cart.js, а aria-live озвучивает добавление скринридеру --}}
+    <button type="button" class="btn-sketch btn-sketch--accent w-100" data-add-to-cart="{{id}}">
+      Add to Cart
+    </button>
+    <p class="cart-feedback" data-cart-message aria-live="polite"></p>
+  </div>
 </article>

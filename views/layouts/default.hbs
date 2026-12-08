@@ -1,13 +1,25 @@
 <!DOCTYPE html>
+{{!-- Main layout shared across every page
+      Основной макет, общий для всех страниц сайта --}}
 <html lang="en">
-    <head>
-        {{> _head}}
-    </head>
-    <body>
-        {{> _nav}}
-        {{{body}}}
-        {{> _footer}}
-        {{!-- loaded on every page so the cart count in the nav is always up to date --}}
-        <script src="/js/cart.js"></script>
-    </body>
+  <head>
+    {{> _head}}
+  </head>
+  <body class="notebook-body">
+    {{!-- Lets keyboard users jump straight to main content without tabbing through the menu
+          Позволяет пользователям клавиатуры сразу перейти к контенту, минуя меню --}}
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      {{> _nav}}
+    </header>
+
+    {{!-- One main landmark per page for semantic HTML5 and screen readers
+          Один тег <main> на странице для семантического HTML5 и скринридеров --}}
+    <main id="main-content" class="site-main">
+      {{{body}}}
+    </main>
+
+    {{> _footer}}
+  </body>
 </html>

@@ -3,92 +3,110 @@
     "id": "1",
     "name": "Morning Blend Coffee",
     "category": "Coffee",
-    "description": "Smooth medium roast with notes of chocolate and caramel. 250g whole beans.",
-    "price": 99.9,
+    "shortSpec": "Medium Roast • 250g Whole Beans",
+    "description": "Smooth medium roast with balanced notes of milk chocolate, toasted hazelnut, and sweet caramel. Roasted in small batches for filter, cafetière, or everyday espresso.",
+    "price": 12.5,
+    "featured": true,
     "image": "/images/products/product-1.svg",
-    "alt": "Placeholder image for Morning Blend Coffee"
+    "alt": "Hand-drawn sketch of Morning Blend Coffee beans and roasted bag"
   },
   {
     "id": "2",
     "name": "Dark Roast Espresso",
     "category": "Coffee",
-    "description": "Bold and rich, roasted for espresso machines and moka pots. 250g whole beans.",
-    "price": 99.9,
+    "shortSpec": "Dark Roast • 250g Whole Beans",
+    "description": "Bold, syrupy, and rich with deep dark cocoa notes and velvety crema. Specially profiled for home espresso machines and stovetop moka pots.",
+    "price": 13.5,
+    "featured": true,
     "image": "/images/products/product-2.svg",
-    "alt": "Placeholder image for Dark Roast Espresso"
+    "alt": "Hand-drawn sketch of Dark Roast Espresso beans and portafilter shot"
   },
   {
     "id": "3",
     "name": "Decaf Colombian",
     "category": "Coffee",
-    "description": "All the flavour, none of the caffeine. Swiss water processed. 250g ground.",
-    "price": 99.9,
+    "shortSpec": "Swiss Water Decaf • 250g Ground",
+    "description": "All the sweet Colombian flavour with none of the caffeine. Gently decaffeinated using the chemical-free Swiss Water process, with notes of brown sugar and red apple.",
+    "price": 13.0,
+    "featured": false,
     "image": "/images/products/product-3.svg",
-    "alt": "Placeholder image for Decaf Colombian"
+    "alt": "Hand-drawn sketch of Decaf Colombian ground coffee pouch"
   },
   {
     "id": "4",
     "name": "Ethiopian Single Origin",
     "category": "Coffee",
-    "description": "Light roast with bright citrus and floral notes. 250g whole beans.",
-    "price": 99.9,
+    "shortSpec": "Light Roast • 250g Whole Beans",
+    "description": "High-altitude washed heirloom beans from Yirgacheffe. Crisp, aromatic light roast bursting with bright bergamot citrus, jasmine blossom, and juicy peach.",
+    "price": 14.9,
+    "featured": true,
     "image": "/images/products/product-4.svg",
-    "alt": "Placeholder image for Ethiopian Single Origin"
+    "alt": "Hand-drawn sketch of Ethiopian Single Origin light roast coffee"
   },
   {
     "id": "5",
     "name": "Ceramic Pour-Over",
     "category": "Brewing",
-    "description": "Hand-glazed dripper that brews one perfect cup at a time.",
-    "price": 99.9,
+    "shortSpec": "Hand-Glazed Ceramic • 1–2 Cups",
+    "description": "Ribbed ceramic V-cone dripper that retains heat evenly for clean, crisp manual extraction. Compatible with standard size 02 paper filters.",
+    "price": 22.0,
+    "featured": true,
     "image": "/images/products/product-5.svg",
-    "alt": "Placeholder image for Ceramic Pour-Over"
+    "alt": "Hand-drawn sketch of a Ceramic Pour-Over coffee dripper and carafe"
   },
   {
     "id": "6",
     "name": "Glass Cafetière",
     "category": "Brewing",
-    "description": "Classic 8-cup French press with a stainless steel filter.",
+    "shortSpec": "Borosilicate Glass • 1L (8 Cups)",
+    "description": "Classic 8-cup French press crafted from heat-resistant borosilicate glass with a fine double-mesh stainless steel plunger for full-bodied coffee.",
     "price": 29.99,
+    "featured": false,
     "image": "/images/products/product-6.svg",
-    "alt": "Placeholder image for Glass Cafetière"
+    "alt": "Hand-drawn sketch of a Glass Cafetière French press coffee maker"
   },
   {
     "id": "7",
     "name": "Hand Coffee Grinder",
     "category": "Brewing",
-    "description": "Adjustable ceramic burrs for anything from espresso to cold brew.",
+    "shortSpec": "Ceramic Conical Burrs • 35g",
+    "description": "Precision manual burr grinder with 24 click-step grind settings, taking you smoothly from fine espresso to coarse cold brew wherever you travel.",
     "price": 39.0,
+    "featured": false,
     "image": "/images/products/product-7.svg",
-    "alt": "Placeholder image for Hand Coffee Grinder"
+    "alt": "Hand-drawn sketch of a manual Hand Coffee Grinder with crank handle"
   },
   {
     "id": "8",
     "name": "Gooseneck Kettle",
     "category": "Brewing",
-    "description": "1 litre stovetop kettle with a slim spout for precise pouring.",
+    "shortSpec": "Stainless Steel • 1L Stovetop",
+    "description": "Counter-balanced 1 litre stovetop kettle with a precision narrow gooseneck spout that gives effortless flow-rate control for pour-over brewing.",
     "price": 34.5,
+    "featured": false,
     "image": "/images/products/product-8.svg",
-    "alt": "Placeholder image for Gooseneck Kettle"
+    "alt": "Hand-drawn sketch of a Gooseneck Kettle for pour-over coffee"
   },
   {
     "id": "9",
     "name": "Travel Mug",
     "category": "Accessories",
-    "description": "Double-walled, leak-proof and keeps coffee hot for 6 hours.",
+    "shortSpec": "Double-Wall Insulated • 350ml",
+    "description": "Leak-proof stainless steel commuter cup with a 360-degree sip lid and non-slip base. Keeps your coffee piping hot for up to 6 hours on the go.",
     "price": 18.5,
+    "featured": false,
     "image": "/images/products/product-9.svg",
-    "alt": "Placeholder image for Travel Mug"
+    "alt": "Hand-drawn sketch of an insulated stainless steel Travel Mug"
   },
-
   {
     "id": "10",
-    "name": "New Product Example",
+    "name": "Deluxe Espresso Tamper",
     "category": "Accessories",
-    "description": "Double-walled, leak-proof and keeps coffee hot for 6 hours.",
-    "price": 18.5,
-    "image": "/images/products/csslogo.png",
-    "alt": "Placeholder image for Travel Mug"
+    "shortSpec": "58mm Stainless & Walnut • Flat Base",
+    "description": "Ergonomic weighted 58mm barista tamper with a machined stainless steel base and turned walnut handle for level, consistent espresso pucks.",
+    "price": 24.5,
+    "featured": false,
+    "image": "/images/products/product-10.svg",
+    "alt": "Hand-drawn sketch of a 58mm Deluxe Espresso Tamper"
   }
-
 ]

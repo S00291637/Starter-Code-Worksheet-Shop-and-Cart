@@ -1,136 +1,252 @@
-// load express
+// Main Express server for the Bean & Brew coffee store
+// Главный сервер Express для магазина кофе Bean & Brew
+
 const express = require('express');
-// load handlebars
 const exphbs = require('express-handlebars');
 
-// instantiate express
+// Load the product list from JSON once when the server starts
+// Загружаем список товаров из JSON один раз при запуске сервера
+const products = require('./data/products.json');
+
 const app = express();
+const PORT = process.env.PORT || 3000;
 
-const PORT = 3000;
+// Allowed categories for filtering on the shop page
+// Доступные категории для фильтрации на странице магазина
+const CATEGORIES = ['Coffee', 'Brewing', 'Accessories'];
 
-// configure express to use handlebars as templating engine
+// Set up Handlebars with layouts, partials, and small template helpers
+// Настраиваем Handlebars: основной макет, партиалы и хелперы для шаблонов
 app.engine(
   'hbs',
   exphbs.engine({
     extname: '.hbs',
-    // use this layout by default - if you have different layout
-    // for say home page - you can toggle this in your code
     defaultLayout: 'default',
-    // set location of layouts
     layoutsDir: 'views/layouts',
-    // set location of partials - header, footer, etc
     partialsDir: 'views/partials',
-    // helpers are small functions you can call from a template
-    // e.g. {{euro price}} turns 12.5 into €12.50
     helpers: {
+      // Format a number as euros, e.g. 12.5 -> "€12.50"
+      // Форматирует число в евро, например 12.5 -> "€12.50"
       euro: (amount) => '€' + Number(amount).toFixed(2),
+
+      // Check if two values match (used to mark the active category button)
+      // Проверяет равенство двух значений (нужно для подсветки активной категории)
+      eq: (a, b) => a === b,
     },
   })
 );
 
-// load the product catalogue from a JSON file
-// each product has: id, name, description, price, image, alt
-const products = require('./data/products.json');
-// set the view engine to handlesbards
 app.set('view engine', 'hbs');
-// where to find all of the view
-app.set('views',  'views');
+app.set('views', 'views');
 
-
-// where to find static files - css, images, js
-
+// Serve static files (CSS, JS, images) from the public folder
+// Раздаём статические файлы (CSS, JS, картинки) из папки public
 app.use(express.static('public'));
 
-// home page or home route
+// Parse form data sent through HTML POST requests
+// Разбираем данные, отправленные из HTML-форм методом POST
+app.use(express.urlencoded({ extended: true }));
+
+// Home page: pass only featured products for the home showcase
+// Главная страница: передаём только избранные товары для витрины
 app.get('/', (req, res) => {
+  const state = { home: true };
+  const head = {
+    title: 'Bean & Brew — Artisan Coffee & Brewing Gear',
+    description:
+      'Freshly roasted specialty coffee beans, manual brewing gear, and everyday barista accessories delivered across Ireland.',
+  };
+  const featuredProducts = products.filter((p) => p.featured);
 
-  // set active for navigation
-  state={home:true}
-  // set specifics for <head>
-  head={title: "Home - Week 1"}
-  // pass object to to render in "index"
-  res.render('index', {state, head});
-  // send this to terminal where node app is running
-  console.log('home')
-
+  res.render('index', { state, head, featuredProducts });
 });
 
-// contact route
-app.get('/contact', (req, res) => {
-    state={contact : true}
-    head={title:"Contact - Week 1"}
-    res.render('contact', { state, head});
-    console.log('contact')
-  });
-
-
-// shop route - lists every product
+// Shop page: show all products or filter by the ?category= query parameter
+// Страница магазина: показывает все товары или фильтрует по параметру ?category=
 app.get('/shop', (req, res) => {
+  const requestedCategory = req.query.category || 'All';
+  const activeCategory = CATEGORIES.includes(requestedCategory)
+    ? requestedCategory
+    : 'All';
+
+  const filteredProducts =
+    activeCategory === 'All'
+      ? products
+      : products.filter((p) => p.category === activeCategory);
+
   const state = { shop: true };
-  const head = { title: 'Shop' };
-  // pass the whole products array to the "shop" view
-  // the view loops over it with {{#each products}}
-  res.render('shop', { state, head, products });
+  const head = {
+    title:
+      activeCategory === 'All'
+        ? 'Shop Coffee & Brewing Gear — Bean & Brew'
+        : `${activeCategory} — Bean & Brew Shop`,
+    description:
+      'Browse our full catalogue of freshly roasted coffee beans, pour-over drippers, grinders, kettles, and barista accessories.',
+  };
+
+  res.render('shop', {
+    state,
+    head,
+    products: filteredProducts,
+    categories: CATEGORIES,
+    activeCategory,
+  });
 });
 
-// product detail route - :id is a route parameter
-// e.g. /product/3 gives req.params.id === '3'
+// Product detail page: look up one product by :id or render a 404 page
+// Страница товара: ищем товар по :id, а если не найден — отдаём 404
 app.get('/product/:id', (req, res) => {
-  // find the one product whose id matches the URL
   const product = products.find((p) => p.id === req.params.id);
 
-  // no match - send a 404 page instead
   if (!product) {
-    const head = { title: 'Product not found' };
-    return res.status(404).render('404', { head });
+    const head = {
+      title: 'Product Not Found — Bean & Brew',
+      description: 'The coffee or brewing product you requested could not be found.',
+    };
+    return res.status(404).render('404', { state: {}, head });
   }
 
- // const state = { shop: true };
- const state = {}
-  const head = { title: product.name };
-  res.render('product', { state, head, product });
+  // Pick up to 3 other products from the same category
+  // Выбираем до 3 похожих товаров из той же категории
+  const relatedProducts = products
+    .filter((p) => p.category === product.category && p.id !== product.id)
+    .slice(0, 3);
+
+  const state = { shop: true };
+  const head = {
+    title: `${product.name} — Bean & Brew`,
+    description: product.description,
+  };
+
+  res.render('product', { state, head, product, relatedProducts });
 });
 
-// cart route - the page itself is mostly empty;
-// public/js/cart.js fills it in from localStorage in the browser
+// About Us page
+// Страница «О нас»
+app.get('/about', (req, res) => {
+  const state = { about: true };
+  const head = {
+    title: 'About Us — Bean & Brew Roastery',
+    description:
+      'Learn about Bean & Brew, our small-batch coffee roasting process in Sligo, and our commitment to ethical sourcing.',
+  };
+
+  res.render('about', { state, head });
+});
+
+// Contact page (GET shows the page, POST checks the submitted form fields)
+// Страница контактов (GET открывает страницу, POST проверяет поля отправленной формы)
+app.get('/contact', (req, res) => {
+  const state = { contact: true };
+  const head = {
+    title: 'Contact Us — Bean & Brew',
+    description:
+      'Get in touch with Bean & Brew for coffee recommendations, order questions, or wholesale enquiries.',
+  };
+
+  res.render('contact', { state, head });
+});
+
+app.post('/contact', (req, res) => {
+  const { fullName = '', email = '', topic = 'General Enquiry', message = '' } = req.body;
+  const state = { contact: true };
+  const head = {
+    title: 'Contact Us — Bean & Brew',
+    description: 'Contact Bean & Brew specialty coffee roastery.',
+  };
+
+  if (!fullName.trim() || !email.trim() || !message.trim()) {
+    return res.status(400).render('contact', {
+      state,
+      head,
+      formError: 'Please complete your name, email address, and message before sending.',
+      formData: { fullName, email, topic, message },
+    });
+  }
+
+  res.render('contact', {
+    state,
+    head,
+    submitted: true,
+    formData: { fullName: fullName.trim(), email: email.trim(), topic },
+  });
+});
+
+// Shopping cart page: rendered in the browser by public/js/cart.js using localStorage
+// Страница корзины: заполняется в браузере скриптом public/js/cart.js из localStorage
 app.get('/cart', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Your cart' };
+  const head = {
+    title: 'Your Shopping Cart — Bean & Brew',
+    description: 'Review your selected coffee beans and brewing equipment before checkout.',
+  };
+
   res.render('cart', { state, head });
 });
 
-// checkout route - a starting point for your checkout form
+// Demo checkout page (does not collect real payment card details)
+// Демо-страница оформления заказа (реальные данные банковских карт не запрашиваются)
 app.get('/checkout', (req, res) => {
   const state = { cart: true };
-  const head = { title: 'Checkout' };
+  const head = {
+    title: 'Checkout — Bean & Brew',
+    description: 'Complete your Bean & Brew delivery details with our safe demo checkout.',
+  };
+
   res.render('checkout', { state, head });
 });
 
+// Login and registration pages for the prototype account flow
+// Страницы входа и регистрации для прототипа личного кабинета
+app.get('/login', (req, res) => {
+  const state = { login: true };
+  const head = {
+    title: 'Sign In — Bean & Brew',
+    description: 'Sign in to your Bean & Brew demo account for faster delivery checkout.',
+  };
 
-// sends the product list as JSON so cart.js can look up
-// names, prices and images for the ids stored in the cart
-// e.g. GET /api/products returns the whole products array
-// this is not rendered instead it returns data to the browser in JSON format
+  res.render('login', { state, head });
+});
+
+app.get('/register', (req, res) => {
+  const state = { register: true };
+  const head = {
+    title: 'Create Account — Bean & Brew',
+    description: 'Register a Bean & Brew demo account to save your delivery details and coffee preferences.',
+  };
+
+  res.render('register', { state, head });
+});
+
+// JSON API endpoint so cart.js can fetch current product names and prices
+// JSON API, откуда cart.js получает актуальные названия и цены товаров
 app.get('/api/products', (req, res) => {
   res.json(products);
 });
 
+// Catch-all 404 handler for any URL that did not match a route above
+// Обработчик 404 для любых адресов, которые не совпали с маршрутами выше
+app.use((req, res) => {
+  const head = {
+    title: 'Page Not Found (404) — Bean & Brew',
+    description: 'Sorry, the page you requested could not be found on Bean & Brew.',
+  };
+  res.status(404).render('404', { state: {}, head });
+});
 
-
-// Start the server
-// this code will give an error if the port is already in use,
-//  for example if you have another terminal running the app
-
+// Start the HTTP server and report cleanly if the port is already busy
+// Запускаем HTTP-сервер и выводим понятную ошибку, если порт уже занят
 app.listen(PORT, (error) => {
-  // error is only set if the server could not start
   if (error) {
     if (error.code === 'EADDRINUSE') {
-      console.error(`Port ${PORT} is already in use. Is the app already running in another terminal?`);
+      console.error(
+        `Port ${PORT} is already in use. Is the app already running in another terminal?`
+      );
     } else {
       console.error('Server failed to start:', error.message);
     }
-    process.exit(1); // stop the program with a "failed" exit code
+    process.exit(1);
   }
 
-  console.log(`Server is running on http://localhost:${PORT}`);
+  console.log(`Bean & Brew server is running on http://localhost:${PORT}`);
 });

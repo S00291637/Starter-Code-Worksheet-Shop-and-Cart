@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="100%" height="100%" fill="#FAF7EF"/>
+  <rect x="16" y="16" width="368" height="268" rx="10" fill="none" stroke="#1D1C1A" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="200" y="145" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#1D1C1A">Deluxe Espresso Tamper</text>
+  <text x="200" y="175" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#4B4840">58mm Stainless &amp; Walnut</text>
+</svg>
