@@ -8,11 +8,23 @@
   <article class="sketch-panel">
     <div class="row g-4 align-items-center">
       <div class="col-12 col-md-6">
-        <img class="img-fluid rounded border border-2 border-dark w-100"
-             src="{{product.image}}"
-             alt="{{product.alt}}"
-             width="400"
-             height="300">
+        {{!-- High-resolution responsive product sketch with WebP source and JPG fallback
+              Адаптивная иллюстрация товара высокого разрешения в WebP с запасным JPG --}}
+        <picture>
+          <source
+            type="image/webp"
+            srcset="{{product.imageBase}}-400.webp 400w, {{product.imageBase}}-800.webp 800w, {{product.imageBase}}-1200.webp 1200w"
+            sizes="(max-width: 767px) 92vw, 560px">
+          <img
+            class="img-fluid rounded border border-2 border-dark w-100"
+            src="{{product.imageBase}}-800.jpg"
+            srcset="{{product.imageBase}}-400.jpg 400w, {{product.imageBase}}-800.jpg 800w, {{product.imageBase}}-1200.jpg 1200w"
+            sizes="(max-width: 767px) 92vw, 560px"
+            alt="{{product.alt}}"
+            width="800"
+            height="600"
+            fetchpriority="high">
+        </picture>
       </div>
 
       <div class="col-12 col-md-6">

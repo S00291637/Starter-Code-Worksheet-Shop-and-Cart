@@ -2,7 +2,24 @@
       Переиспользуемая карточка товара для сетки магазина и витрины на главной --}}
 <article class="product-card">
   <a class="product-card__media" href="/product/{{id}}">
-    <img class="product-card__image" src="{{image}}" alt="{{alt}}" width="400" height="300" loading="lazy">
+    {{!-- picture serves smaller WebP images first and falls back to progressive JPG; srcset lets the browser pick the right width
+          Тег picture отдаёт лёгкий WebP с запасным JPG, а srcset и sizes позволяют браузеру выбрать нужную ширину --}}
+    <picture>
+      <source
+        type="image/webp"
+        srcset="{{imageBase}}-400.webp 400w, {{imageBase}}-800.webp 800w, {{imageBase}}-1200.webp 1200w"
+        sizes="(max-width: 575px) 92vw, (max-width: 991px) 46vw, 280px">
+      <img
+        class="product-card__image"
+        src="{{imageBase}}-800.jpg"
+        srcset="{{imageBase}}-400.jpg 400w, {{imageBase}}-800.jpg 800w, {{imageBase}}-1200.jpg 1200w"
+        sizes="(max-width: 575px) 92vw, (max-width: 991px) 46vw, 280px"
+        alt="{{alt}}"
+        width="400"
+        height="300"
+        loading="lazy"
+        decoding="async">
+    </picture>
   </a>
 
   <div class="product-card__body">

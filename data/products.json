@@ -7,8 +7,9 @@
     "description": "Smooth medium roast with balanced notes of milk chocolate, toasted hazelnut, and sweet caramel. Roasted in small batches for filter, cafetière, or everyday espresso.",
     "price": 12.5,
     "featured": true,
-    "image": "/images/products/product-1.svg",
-    "alt": "Hand-drawn sketch of Morning Blend Coffee beans and roasted bag"
+    "imageBase": "/images/products/product-1",
+    "image": "/images/products/product-1-400.webp",
+    "alt": "Hand-drawn ink sketch of a folded kraft bag of Morning Blend Coffee surrounded by roasted beans"
   },
   {
     "id": "2",
@@ -18,8 +19,9 @@
     "description": "Bold, syrupy, and rich with deep dark cocoa notes and velvety crema. Specially profiled for home espresso machines and stovetop moka pots.",
     "price": 13.5,
     "featured": true,
-    "image": "/images/products/product-2.svg",
-    "alt": "Hand-drawn sketch of Dark Roast Espresso beans and portafilter shot"
+    "imageBase": "/images/products/product-2",
+    "image": "/images/products/product-2-400.webp",
+    "alt": "Hand-drawn ink sketch of an espresso portafilter beside dark roasted beans and a steaming espresso cup"
   },
   {
     "id": "3",
@@ -29,8 +31,9 @@
     "description": "All the sweet Colombian flavour with none of the caffeine. Gently decaffeinated using the chemical-free Swiss Water process, with notes of brown sugar and red apple.",
     "price": 13.0,
     "featured": false,
-    "image": "/images/products/product-3.svg",
-    "alt": "Hand-drawn sketch of Decaf Colombian ground coffee pouch"
+    "imageBase": "/images/products/product-3",
+    "image": "/images/products/product-3-400.webp",
+    "alt": "Hand-drawn ink sketch of a Decaf Colombian coffee pouch with a wooden scoop of ground coffee and leaves"
   },
   {
     "id": "4",
@@ -40,8 +43,9 @@
     "description": "High-altitude washed heirloom beans from Yirgacheffe. Crisp, aromatic light roast bursting with bright bergamot citrus, jasmine blossom, and juicy peach.",
     "price": 14.9,
     "featured": true,
-    "image": "/images/products/product-4.svg",
-    "alt": "Hand-drawn sketch of Ethiopian Single Origin light roast coffee"
+    "imageBase": "/images/products/product-4",
+    "image": "/images/products/product-4-400.webp",
+    "alt": "Hand-drawn ink sketch of a steaming ceramic tasting cup beside a kraft bag of Ethiopian Single Origin beans"
   },
   {
     "id": "5",
@@ -51,8 +55,9 @@
     "description": "Ribbed ceramic V-cone dripper that retains heat evenly for clean, crisp manual extraction. Compatible with standard size 02 paper filters.",
     "price": 22.0,
     "featured": true,
-    "image": "/images/products/product-5.svg",
-    "alt": "Hand-drawn sketch of a Ceramic Pour-Over coffee dripper and carafe"
+    "imageBase": "/images/products/product-5",
+    "image": "/images/products/product-5-400.webp",
+    "alt": "Hand-drawn ink sketch of a ribbed ceramic pour-over dripper resting on a glass coffee carafe"
   },
   {
     "id": "6",
@@ -62,8 +67,9 @@
     "description": "Classic 8-cup French press crafted from heat-resistant borosilicate glass with a fine double-mesh stainless steel plunger for full-bodied coffee.",
     "price": 29.99,
     "featured": false,
-    "image": "/images/products/product-6.svg",
-    "alt": "Hand-drawn sketch of a Glass Cafetière French press coffee maker"
+    "imageBase": "/images/products/product-6",
+    "image": "/images/products/product-6-400.webp",
+    "alt": "Hand-drawn ink sketch of a borosilicate Glass Cafetière French press filled with brewed coffee"
   },
   {
     "id": "7",
@@ -73,8 +79,9 @@
     "description": "Precision manual burr grinder with 24 click-step grind settings, taking you smoothly from fine espresso to coarse cold brew wherever you travel.",
     "price": 39.0,
     "featured": false,
-    "image": "/images/products/product-7.svg",
-    "alt": "Hand-drawn sketch of a manual Hand Coffee Grinder with crank handle"
+    "imageBase": "/images/products/product-7",
+    "image": "/images/products/product-7-400.webp",
+    "alt": "Hand-drawn ink sketch of a cylindrical manual Hand Coffee Grinder with a crank handle beside ground coffee"
   },
   {
     "id": "8",
@@ -84,8 +91,9 @@
     "description": "Counter-balanced 1 litre stovetop kettle with a precision narrow gooseneck spout that gives effortless flow-rate control for pour-over brewing.",
     "price": 34.5,
     "featured": false,
-    "image": "/images/products/product-8.svg",
-    "alt": "Hand-drawn sketch of a Gooseneck Kettle for pour-over coffee"
+    "imageBase": "/images/products/product-8",
+    "image": "/images/products/product-8-400.webp",
+    "alt": "Hand-drawn ink sketch of a stainless steel Gooseneck Kettle with curved pouring spout and rising steam"
   },
   {
     "id": "9",
@@ -95,8 +103,9 @@
     "description": "Leak-proof stainless steel commuter cup with a 360-degree sip lid and non-slip base. Keeps your coffee piping hot for up to 6 hours on the go.",
     "price": 18.5,
     "featured": false,
-    "image": "/images/products/product-9.svg",
-    "alt": "Hand-drawn sketch of an insulated stainless steel Travel Mug"
+    "imageBase": "/images/products/product-9",
+    "image": "/images/products/product-9-400.webp",
+    "alt": "Hand-drawn ink sketch of a double-walled insulated Travel Mug with a yellow grip band and rising steam"
   },
   {
     "id": "10",
@@ -106,7 +115,8 @@
     "description": "Ergonomic weighted 58mm barista tamper with a machined stainless steel base and turned walnut handle for level, consistent espresso pucks.",
     "price": 24.5,
     "featured": false,
-    "image": "/images/products/product-10.svg",
-    "alt": "Hand-drawn sketch of a 58mm Deluxe Espresso Tamper"
+    "imageBase": "/images/products/product-10",
+    "image": "/images/products/product-10-400.webp",
+    "alt": "Hand-drawn ink sketch of a walnut and stainless steel 58mm Deluxe Espresso Tamper beside a tamped coffee puck"
   }
 ]
