@@ -263,15 +263,66 @@ textarea:focus-visible {
   background-color: var(--color-accent);
 }
 
-/* Responsive product catalogue grid: auto-fits columns from 1 on mobile to 3-4 on desktop
-   Адаптивная сетка каталога: сама перестраивается от 1 колонки на мобильном до 3-4 на десктопе */
-.category-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+/* Notebook styling for accessible Bootstrap forms, fieldsets, and status alerts
+   Стилизация доступных форм Bootstrap, fieldset и уведомлений в тетрадном стиле */
+.sketch-fieldset {
+  border: var(--border-ink-thin);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
   margin-bottom: var(--space-4);
+  background-color: var(--color-paper);
 }
 
+.sketch-fieldset legend {
+  float: none;
+  width: auto;
+  padding: 0 var(--space-2);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sketch-input {
+  border: var(--border-ink-thin);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.sketch-input:focus {
+  border-color: var(--color-ink);
+  box-shadow: var(--shadow-sketch-sm);
+}
+
+.sketch-alert {
+  padding: var(--space-3);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-4);
+  font-weight: 500;
+}
+
+.sketch-alert--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-ink);
+}
+
+.sketch-alert--error {
+  background-color: #fde2e1;
+  color: #7a1c1c;
+}
+
+/* Framed hero illustration inside the home banner
+   Иллюстрация в чернильной рамке внутри главного баннера */
+.hero-sketch {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  background-color: var(--color-paper);
+}
+
+/* Responsive product catalogue grid: auto-fits columns from 1 on mobile to 3-4 on desktop
+   Адаптивная сетка каталога: сама перестраивается от 1 колонки на мобильном до 3-4 на десктопе */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));

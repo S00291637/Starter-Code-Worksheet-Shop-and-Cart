@@ -1,5 +1,5 @@
-{{!-- Shop catalogue page with category filter links and CSS Grid product layout
-      Страница каталога с кнопками фильтрации категорий и сеткой товаров на CSS Grid --}}
+{{!-- Shop catalogue page displaying all products in a responsive CSS Grid
+      Страница каталога со всеми товарами в адаптивной сетке CSS Grid --}}
 <div class="container">
   <header class="page-header">
     <p class="page-kicker">Catalogue</p>
@@ -8,23 +8,6 @@
       Explore our roasted specialty coffees, manual brewing equipment, and everyday accessories.
     </p>
   </header>
-
-  {{!-- Category links pass ?category=... to app.js; the eq helper marks the active filter
-        Ссылки категорий передают ?category=... в app.js, а хелпер eq подсвечивает активный фильтр --}}
-  <nav class="category-filters" aria-label="Filter products by category">
-    <a href="/shop"
-       class="btn-sketch {{#if (eq activeCategory 'All')}}btn-sketch--accent{{/if}}"
-       {{#if (eq activeCategory 'All')}}aria-current="true"{{/if}}>
-      All Products
-    </a>
-    {{#each categories}}
-      <a href="/shop?category={{this}}"
-         class="btn-sketch {{#if (eq ../activeCategory this)}}btn-sketch--accent{{/if}}"
-         {{#if (eq ../activeCategory this)}}aria-current="true"{{/if}}>
-        {{this}}
-      </a>
-    {{/each}}
-  </nav>
 
   <div class="product-grid">
     {{#each products}}

@@ -1,16 +1,55 @@
-{{!-- About Us page introducing the Bean & Brew roastery story
-      Страница «О нас», рассказывающая историю обжарщиков Bean & Brew --}}
+{{!-- About Us page introducing Bean & Brew with an art-directed picture element
+      Страница «О нас» с рассказом о Bean & Brew и адаптивной иллюстрацией через picture --}}
 <div class="container">
   <header class="page-header">
     <p class="page-kicker">Our Story</p>
     <h1 class="page-title">About Bean &amp; Brew</h1>
-    <p class="page-lead">Small-batch specialty coffee roasted with care in Sligo and brewed with precision at home.</p>
+    <p class="page-lead">Small-batch specialty coffee roasted in Sligo and brewed with simple, reliable gear.</p>
   </header>
 
-  <div class="sketch-panel">
-    <p class="mb-3">
-      Bean &amp; Brew began as a sketchbook of roast curves, pour-over recipes, and direct-trade farm partnerships.
+  {{!-- Art direction: 3-panel storyboard on tablet/desktop (>= 768px), single focused pour-over sketch on mobile
+        Art direction: триптих из 3 скетчей на планшете и десктопе (>= 768px), один крупный кадр на мобильном --}}
+  <figure class="mb-4">
+    <picture>
+      <source
+        media="(min-width: 768px)"
+        type="image/webp"
+        srcset="/images/about/about-roastery-desktop-800.webp 800w, /images/about/about-roastery-desktop-1200.webp 1200w"
+        sizes="(min-width: 1200px) 1140px, 94vw">
+      <source
+        media="(min-width: 768px)"
+        srcset="/images/about/about-roastery-desktop-800.jpg 800w, /images/about/about-roastery-desktop-1200.jpg 1200w"
+        sizes="(min-width: 1200px) 1140px, 94vw">
+      <source
+        type="image/webp"
+        srcset="/images/about/about-roastery-mobile-400.webp 400w, /images/about/about-roastery-mobile-800.webp 800w"
+        sizes="94vw">
+      <img
+        class="hero-sketch"
+        src="/images/about/about-roastery-mobile-800.jpg"
+        srcset="/images/about/about-roastery-mobile-400.jpg 400w, /images/about/about-roastery-mobile-800.jpg 800w"
+        sizes="94vw"
+        alt="Hand-drawn sketchbook storyboard showing roasted coffee beans, pour-over brewing, and home barista tools"
+        width="1200"
+        height="440">
+    </picture>
+  </figure>
+
+  <section class="sketch-panel" aria-labelledby="roastery-heading">
+    <h2 id="roastery-heading" class="h4 fw-bold mb-3">From Notebook Sketches to Fresh Roasts</h2>
+    <p>
+      Bean &amp; Brew started in Sligo with a simple idea: great home coffee does not need complicated machinery.
+      We roast small batches of ethically sourced beans from Colombia, Ethiopia, and Brazil each week so every bag
+      arrives fresh at your door.
     </p>
-    <a href="/shop" class="btn-sketch btn-sketch--accent">Explore Our Coffee &rarr;</a>
-  </div>
+    <p class="mb-4">
+      Alongside our coffees, we curate durable manual brewing tools — ceramic pour-over drippers, glass cafetières,
+      hand burr grinders, and precision gooseneck kettles — so anyone can dial in a balanced cup at home.
+    </p>
+
+    <div class="d-flex flex-wrap gap-2">
+      <a href="/shop" class="btn-sketch btn-sketch--accent">Explore the Shop &rarr;</a>
+      <a href="/contact" class="btn-sketch">Contact Our Team</a>
+    </div>
+  </section>
 </div>

@@ -1,19 +1,54 @@
-{{!-- Home page: hero banner and featured items from data/products.json
-      Главная страница: приветственный баннер и избранные товары из data/products.json --}}
+{{!-- Home page: hero banner with art-directed picture and featured products
+      Главная страница: баннер с адаптивным picture и избранные товары --}}
 <div class="container">
+  {{!-- Bootstrap grid stacks text and image on mobile and places them side-by-side on desktop
+        Сетка Bootstrap ставит текст и картинку друг под другом на мобильном и рядом на десктопе --}}
   <section class="sketch-panel sketch-panel--accent mb-5" aria-labelledby="hero-heading">
-    <p class="page-kicker">Small-Batch Roastery &bull; Sligo</p>
-    <h1 id="hero-heading" class="page-title">Artisan Coffee Delivered to Your Door</h1>
-    <p class="page-lead mb-4">
-      Freshly roasted, ethically sourced beans, precision manual brewing gear, and everyday barista tools.
-    </p>
-    <a href="/shop" class="btn-sketch btn-sketch--dark">Shop Now &rarr;</a>
+    <div class="row g-4 align-items-center">
+      <div class="col-12 col-lg-6">
+        <p class="page-kicker">Small-Batch Roastery &bull; Sligo</p>
+        <h1 id="hero-heading" class="page-title">Artisan Coffee Delivered to Your Door</h1>
+        <p class="page-lead mb-4">
+          Freshly roasted, ethically sourced beans, manual brewing gear, and everyday barista tools.
+        </p>
+        <a href="/shop" class="btn-sketch btn-sketch--dark">Shop Now &rarr;</a>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        {{!-- picture switches between a wide desktop crop (>= 768px) and a 4:3 mobile crop, preferring WebP over JPG
+              Тег picture переключает широкий кадр на десктопе (>= 768px) и кадр 4:3 на мобильном, отдавая сначала WebP --}}
+        <picture>
+          <source
+            media="(min-width: 768px)"
+            type="image/webp"
+            srcset="/images/hero/hero-1-desktop-800.webp 800w, /images/hero/hero-1-desktop-1200.webp 1200w"
+            sizes="(min-width: 992px) 520px, 90vw">
+          <source
+            media="(min-width: 768px)"
+            srcset="/images/hero/hero-1-desktop-800.jpg 800w, /images/hero/hero-1-desktop-1200.jpg 1200w"
+            sizes="(min-width: 992px) 520px, 90vw">
+          <source
+            type="image/webp"
+            srcset="/images/hero/hero-1-mobile-400.webp 400w, /images/hero/hero-1-mobile-800.webp 800w"
+            sizes="90vw">
+          <img
+            class="hero-sketch"
+            src="/images/hero/hero-1-mobile-800.jpg"
+            srcset="/images/hero/hero-1-mobile-400.jpg 400w, /images/hero/hero-1-mobile-800.jpg 800w"
+            sizes="90vw"
+            alt="Hand-drawn sketch of a steaming ceramic coffee cup with roasted coffee beans and a kraft bean bag"
+            width="800"
+            height="600"
+            fetchpriority="high">
+        </picture>
+      </div>
+    </div>
   </section>
 
   <section aria-labelledby="featured-heading">
     <div class="page-header">
       <h2 id="featured-heading" class="h3 fw-bold mb-1">Featured Roasts &amp; Gear</h2>
-      <p class="page-lead">Hand-picked favourites from our 10-item catalogue.</p>
+      <p class="page-lead">Hand-picked favourites from our catalogue.</p>
     </div>
 
     <div class="product-grid">

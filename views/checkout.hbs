@@ -1,18 +1,98 @@
-{{!-- Demo checkout page: displays a safety notice so no real bank card data is ever requested
-      Демо-страница чекаута: показывает предупреждение о том, что реальные банковские карты не запрашиваются --}}
+{{!-- Safe demo checkout page: collects delivery details only and never asks for bank card numbers
+      Безопасная демо-страница чекаута: собирает только адрес доставки и никогда не запрашивает данные карт --}}
 <div class="container">
   <header class="page-header">
     <p class="page-kicker">Safe Demo Checkout</p>
     <h1 class="page-title">Checkout</h1>
-    <p class="page-lead">Review your delivery details and confirm your demo order.</p>
+    <p class="page-lead">Enter your delivery details and choose a demo payment option to complete your order.</p>
   </header>
 
   <div class="sketch-panel sketch-panel--accent mb-4" role="note">
-    <strong>Demo Notice:</strong> This is an educational prototype. No real payment card details are ever requested or collected.
+    <strong>Demo Notice:</strong> This is a student prototype website. No real payment card details are ever collected or stored.
   </div>
 
-  <div class="sketch-panel">
-    <p class="mb-3">Please check your items in the cart before confirming delivery.</p>
-    <a href="/cart" class="btn-sketch">&larr; Back to Cart</a>
+  <div class="row g-4 align-items-start">
+    <div class="col-12 col-lg-7">
+      <div id="checkout-error" class="sketch-alert sketch-alert--error d-none" role="alert"></div>
+
+      {{!-- Shown by cart.js after the demo order is placed and localStorage is cleared
+            Показывается скриптом cart.js после подтверждения демо-заказа и очистки localStorage --}}
+      <section id="checkout-confirmation"
+               class="sketch-panel sketch-panel--accent d-none"
+               tabindex="-1"
+               role="status"
+               aria-live="polite">
+        <h2 class="h4 fw-bold mb-2">Demo Order Confirmed</h2>
+        <p class="mb-2">
+          Thank you, <strong id="confirm-name"></strong>! Your demo order for
+          <strong id="confirm-city"></strong> has been recorded using
+          <strong id="confirm-payment"></strong>.
+        </p>
+        <p class="mb-3">Your shopping cart has been cleared. No payment was taken.</p>
+        <a href="/shop" class="btn-sketch btn-sketch--dark">Continue Shopping &rarr;</a>
+      </section>
+
+      <form id="checkout-form" class="sketch-panel">
+        <fieldset class="sketch-fieldset">
+          <legend>1. Customer &amp; Delivery Address</legend>
+
+          <div class="mb-3">
+            <label for="checkout-name" class="form-label fw-semibold">Full Name</label>
+            <input type="text" id="checkout-name" name="fullName" class="form-control sketch-input" autocomplete="name" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="checkout-email" class="form-label fw-semibold">Email Address</label>
+            <input type="email" id="checkout-email" name="email" class="form-control sketch-input" autocomplete="email" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="checkout-address" class="form-label fw-semibold">Street Address</label>
+            <input type="text" id="checkout-address" name="address" class="form-control sketch-input" autocomplete="street-address" required>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-sm-7">
+              <label for="checkout-city" class="form-label fw-semibold">Town / City</label>
+              <input type="text" id="checkout-city" name="city" class="form-control sketch-input" autocomplete="address-level2" required>
+            </div>
+            <div class="col-12 col-sm-5">
+              <label for="checkout-eircode" class="form-label fw-semibold">Eircode</label>
+              <input type="text" id="checkout-eircode" name="eircode" class="form-control sketch-input" autocomplete="postal-code" aria-describedby="eircode-help">
+              <p id="eircode-help" class="form-text mb-0">Optional, e.g. F91 X000.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="sketch-fieldset">
+          <legend>2. Demo Payment Method</legend>
+          <p class="small mb-3">Choose a simulated option below (no card details required):</p>
+
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="radio" name="paymentMethod" id="pay-delivery" value="Pay on Delivery" checked>
+            <label class="form-check-label" for="pay-delivery">Pay on Delivery (cash or tap at your door)</label>
+          </div>
+
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="paymentMethod" id="pay-invoice" value="Demo Invoice">
+            <label class="form-check-label" for="pay-invoice">Demo Invoice (prototype test only)</label>
+          </div>
+        </fieldset>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button type="submit" class="btn-sketch btn-sketch--dark">Place Demo Order</button>
+          <a href="/cart" class="btn-sketch">&larr; Back to Cart</a>
+        </div>
+      </form>
+    </div>
+
+    {{!-- Live summary populated by cart.js from localStorage and /api/products
+          Сводка заказа, которую заполняет cart.js из localStorage и /api/products --}}
+    <div class="col-12 col-lg-5">
+      <aside class="sketch-panel" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="h4 fw-bold mb-3">Order Summary</h2>
+        <div id="checkout-summary"></div>
+      </aside>
+    </div>
   </div>
 </div>

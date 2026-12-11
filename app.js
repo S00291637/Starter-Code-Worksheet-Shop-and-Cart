@@ -11,12 +11,18 @@ const products = require('./data/products.json');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Allowed categories for filtering on the shop page
-// Доступные категории для фильтрации на странице магазина
-const CATEGORIES = ['Coffee', 'Brewing', 'Accessories'];
+// In-memory prototype accounts: includes one preset demo login and any new registrations while the server runs
+// Учебные аккаунты в памяти сервера: один готовый демо-логин и новые регистрации на время работы сервера
+const demoUsers = [
+  {
+    fullName: 'Demo Barista',
+    email: 'barista@beanandbrew.ie',
+    password: 'Coffee2026!',
+  },
+];
 
-// Set up Handlebars with layouts, partials, and small template helpers
-// Настраиваем Handlebars: основной макет, партиалы и хелперы для шаблонов
+// Set up Handlebars with a default layout, partials folder, and euro price helper
+// Настраиваем Handlebars: основной макет, папку партиалов и хелпер для цены в евро
 app.engine(
   'hbs',
   exphbs.engine({
@@ -28,10 +34,6 @@ app.engine(
       // Format a number as euros, e.g. 12.5 -> "€12.50"
       // Форматирует число в евро, например 12.5 -> "€12.50"
       euro: (amount) => '€' + Number(amount).toFixed(2),
-
-      // Check if two values match (used to mark the active category button)
-      // Проверяет равенство двух значений (нужно для подсветки активной категории)
-      eq: (a, b) => a === b,
     },
   })
 );
@@ -47,8 +49,8 @@ app.use(express.static('public'));
 // Разбираем данные, отправленные из HTML-форм методом POST
 app.use(express.urlencoded({ extended: true }));
 
-// Home page: pass only featured products for the home showcase
-// Главная страница: передаём только избранные товары для витрины
+// Home page: pass featured products for the home showcase
+// Главная страница: передаём избранные товары для витрины
 app.get('/', (req, res) => {
   const state = { home: true };
   const head = {
@@ -61,39 +63,20 @@ app.get('/', (req, res) => {
   res.render('index', { state, head, featuredProducts });
 });
 
-// Shop page: show all products or filter by the ?category= query parameter
-// Страница магазина: показывает все товары или фильтрует по параметру ?category=
+// Shop page: render all products from data/products.json
+// Страница магазина: выводит все товары из data/products.json
 app.get('/shop', (req, res) => {
-  const requestedCategory = req.query.category || 'All';
-  const activeCategory = CATEGORIES.includes(requestedCategory)
-    ? requestedCategory
-    : 'All';
-
-  const filteredProducts =
-    activeCategory === 'All'
-      ? products
-      : products.filter((p) => p.category === activeCategory);
-
   const state = { shop: true };
   const head = {
-    title:
-      activeCategory === 'All'
-        ? 'Shop Coffee & Brewing Gear — Bean & Brew'
-        : `${activeCategory} — Bean & Brew Shop`,
+    title: 'Shop Coffee & Brewing Gear — Bean & Brew',
     description:
       'Browse our full catalogue of freshly roasted coffee beans, pour-over drippers, grinders, kettles, and barista accessories.',
   };
 
-  res.render('shop', {
-    state,
-    head,
-    products: filteredProducts,
-    categories: CATEGORIES,
-    activeCategory,
-  });
+  res.render('shop', { state, head, products });
 });
 
-// Product detail page: look up one product by :id or render a 404 page
+// Product detail page: look up one product by :id or return HTTP 404
 // Страница товара: ищем товар по :id, а если не найден — отдаём 404
 app.get('/product/:id', (req, res) => {
   const product = products.find((p) => p.id === req.params.id);
@@ -106,19 +89,13 @@ app.get('/product/:id', (req, res) => {
     return res.status(404).render('404', { state: {}, head });
   }
 
-  // Pick up to 3 other products from the same category
-  // Выбираем до 3 похожих товаров из той же категории
-  const relatedProducts = products
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 3);
-
   const state = { shop: true };
   const head = {
     title: `${product.name} — Bean & Brew`,
     description: product.description,
   };
 
-  res.render('product', { state, head, product, relatedProducts });
+  res.render('product', { state, head, product });
 });
 
 // About Us page
@@ -134,8 +111,8 @@ app.get('/about', (req, res) => {
   res.render('about', { state, head });
 });
 
-// Contact page (GET shows the page, POST checks the submitted form fields)
-// Страница контактов (GET открывает страницу, POST проверяет поля отправленной формы)
+// Contact page (GET shows the form, POST checks required fields and shows confirmation)
+// Страница контактов (GET показывает форму, POST проверяет поля и выводит подтверждение)
 app.get('/contact', (req, res) => {
   const state = { contact: true };
   const head = {
@@ -196,26 +173,88 @@ app.get('/checkout', (req, res) => {
   res.render('checkout', { state, head });
 });
 
-// Login and registration pages for the prototype account flow
-// Страницы входа и регистрации для прототипа личного кабинета
+// Login page (GET renders form, POST checks credentials against demoUsers)
+// Страница входа (GET показывает форму, POST проверяет логин и пароль в массиве demoUsers)
 app.get('/login', (req, res) => {
   const state = { login: true };
   const head = {
     title: 'Sign In — Bean & Brew',
-    description: 'Sign in to your Bean & Brew demo account for faster delivery checkout.',
+    description: 'Sign in to your Bean & Brew demo account.',
   };
 
   res.render('login', { state, head });
 });
 
+app.post('/login', (req, res) => {
+  const email = (req.body.email || '').trim().toLowerCase();
+  const password = req.body.password || '';
+  const state = { login: true };
+  const head = {
+    title: 'Sign In — Bean & Brew',
+    description: 'Sign in to your Bean & Brew demo account.',
+  };
+
+  const user = demoUsers.find(
+    (u) => u.email.toLowerCase() === email && u.password === password
+  );
+
+  if (!user) {
+    return res.status(400).render('login', {
+      state,
+      head,
+      formError: 'Incorrect email or password. Use the demo credentials shown below.',
+      email,
+    });
+  }
+
+  res.render('login', { state, head, loggedInUser: user });
+});
+
+// Registration page (GET renders form, POST validates fields and adds a prototype account)
+// Страница регистрации (GET показывает форму, POST проверяет поля и добавляет демо-аккаунт)
 app.get('/register', (req, res) => {
   const state = { register: true };
   const head = {
     title: 'Create Account — Bean & Brew',
-    description: 'Register a Bean & Brew demo account to save your delivery details and coffee preferences.',
+    description: 'Register a Bean & Brew demo account to save your delivery details.',
   };
 
   res.render('register', { state, head });
+});
+
+app.post('/register', (req, res) => {
+  const { fullName = '', email = '', password = '', address = '' } = req.body;
+  const state = { register: true };
+  const head = {
+    title: 'Create Account — Bean & Brew',
+    description: 'Register a Bean & Brew demo account to save your delivery details.',
+  };
+
+  if (!fullName.trim() || !email.trim() || password.length < 6) {
+    return res.status(400).render('register', {
+      state,
+      head,
+      formError: 'Please enter your full name, a valid email, and a password of at least 6 characters.',
+      formData: { fullName, email, address },
+    });
+  }
+
+  const normalizedEmail = email.trim().toLowerCase();
+  const existing = demoUsers.find((u) => u.email.toLowerCase() === normalizedEmail);
+  if (!existing) {
+    demoUsers.push({
+      fullName: fullName.trim(),
+      email: normalizedEmail,
+      password,
+    });
+  }
+
+  res.render('register', {
+    state,
+    head,
+    registered: true,
+    formData: { fullName: fullName.trim(), email: normalizedEmail },
+  });
 });
 
 // JSON API endpoint so cart.js can fetch current product names and prices

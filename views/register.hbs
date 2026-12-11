@@ -1,18 +1,91 @@
-{{!-- Prototype registration page constrained to col-lg-6 for comfortable form width
-      Прототип страницы регистрации: ширина ограничена колонкой col-lg-6 для удобства чтения --}}
+{{!-- Prototype registration page using accessible Bootstrap 5 controls (floating labels and switch)
+      Прототип страницы регистрации с доступными контролами Bootstrap 5 (floating labels и переключатель) --}}
 <div class="container">
   <div class="row justify-content-center">
     <div class="col-12 col-md-8 col-lg-6">
       <header class="page-header">
         <p class="page-kicker">New Member</p>
         <h1 class="page-title">Create Account</h1>
-        <p class="page-lead">Save your delivery address and subscribe to seasonal coffee drops.</p>
+        <p class="page-lead">Register a prototype account to save your delivery details.</p>
       </header>
 
-      <div class="sketch-panel">
-        <p class="mb-3">Join Bean &amp; Brew to manage your delivery address and seasonal coffee preferences.</p>
-        <a href="/login" class="btn-sketch">Already have an account? Sign In</a>
-      </div>
+      {{#if registered}}
+        <div class="sketch-alert sketch-alert--success" role="status">
+          <p class="mb-2">Account created for <strong>{{formData.fullName}}</strong> ({{formData.email}}). You can now sign in.</p>
+          <a href="/login" class="btn-sketch btn-sketch--dark">Go to Sign In &rarr;</a>
+        </div>
+      {{/if}}
+
+      {{#if formError}}
+        <div class="sketch-alert sketch-alert--error" role="alert">
+          {{formError}}
+        </div>
+      {{/if}}
+
+      <form method="POST" action="/register" class="sketch-panel">
+        <fieldset class="sketch-fieldset">
+          <legend>Personal &amp; Delivery Details</legend>
+
+          <div class="form-floating mb-3">
+            <input type="text"
+                   id="reg-name"
+                   name="fullName"
+                   class="form-control sketch-input"
+                   placeholder="Full Name"
+                   value="{{formData.fullName}}"
+                   autocomplete="name"
+                   required>
+            <label for="reg-name">Full Name</label>
+          </div>
+
+          <div class="form-floating mb-3">
+            <input type="email"
+                   id="reg-email"
+                   name="email"
+                   class="form-control sketch-input"
+                   placeholder="name@example.com"
+                   value="{{formData.email}}"
+                   autocomplete="email"
+                   required>
+            <label for="reg-email">Email Address</label>
+          </div>
+
+          <div class="form-floating mb-2">
+            <input type="password"
+                   id="reg-password"
+                   name="password"
+                   class="form-control sketch-input"
+                   placeholder="Password"
+                   minlength="6"
+                   autocomplete="new-password"
+                   aria-describedby="reg-password-help"
+                   required>
+            <label for="reg-password">Password</label>
+          </div>
+          <p id="reg-password-help" class="form-text mb-3">Use at least 6 characters (prototype account only).</p>
+
+          <div class="form-floating mb-3">
+            <input type="text"
+                   id="reg-address"
+                   name="address"
+                   class="form-control sketch-input"
+                   placeholder="Delivery Address"
+                   value="{{formData.address}}"
+                   autocomplete="street-address">
+            <label for="reg-address">Default Delivery Address (Optional)</label>
+          </div>
+
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="reg-offers" name="offers">
+            <label class="form-check-label" for="reg-offers">Subscribe to seasonal coffee offers</label>
+          </div>
+        </fieldset>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <button type="submit" class="btn-sketch btn-sketch--dark">Create Account</button>
+          <a href="/login" class="btn-sketch">Already registered? Sign In</a>
+        </div>
+      </form>
     </div>
   </div>
 </div>

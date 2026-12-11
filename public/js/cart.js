@@ -154,6 +154,85 @@ async function renderCart() {
   container.innerHTML = `<ul class="cart-list">${rows}</ul>` + cartSummaryHTML(total);
 }
 
+// Render the live order summary sidebar on /checkout using /api/products
+// Отрисовываем сводку заказа на странице /checkout, подтягивая цены с /api/products
+async function renderCheckoutSummary() {
+  const summaryBox = document.getElementById('checkout-summary');
+  if (!summaryBox) return;
+
+  const cart = getCart();
+  if (cart.length === 0) {
+    summaryBox.innerHTML =
+      '<p class="mb-3">Your cart is empty. Add items before placing a demo order.</p>' +
+      '<a href="/shop" class="btn-sketch btn-sketch--accent">Go to Shop &rarr;</a>';
+    return;
+  }
+
+  const response = await fetch('/api/products');
+  const products = await response.json();
+
+  let itemsHTML = '';
+  let total = 0;
+  cart.forEach((item) => {
+    const product = products.find((p) => p.id === item.id);
+    if (product) {
+      const lineTotal = product.price * item.qty;
+      total += lineTotal;
+      itemsHTML += `<li class="d-flex justify-content-between py-2 border-bottom border-dark-subtle">
+        <span>${product.name} &times; ${item.qty}</span>
+        <strong>${euro(lineTotal)}</strong>
+      </li>`;
+    }
+  });
+
+  summaryBox.innerHTML = `
+    <ul class="list-unstyled mb-3">${itemsHTML}</ul>
+    <p class="d-flex justify-content-between fs-5 mb-0 pt-2">
+      <span>Order Total</span>
+      <strong>${euro(total)}</strong>
+    </p>`;
+}
+
+// Handle demo checkout form submission: confirm order and clear localStorage cart
+// Обрабатываем отправку формы демо-заказа: показываем подтверждение и очищаем корзину
+function setupCheckoutForm() {
+  const form = document.getElementById('checkout-form');
+  const confirmation = document.getElementById('checkout-confirmation');
+  const errorBox = document.getElementById('checkout-error');
+  if (!form || !confirmation) return;
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    if (getCart().length === 0) {
+      if (errorBox) {
+        errorBox.textContent = 'Your cart is empty. Please add at least one item before placing an order.';
+        errorBox.classList.remove('d-none');
+      }
+      return;
+    }
+
+    const customerName = document.getElementById('checkout-name').value.trim();
+    const deliveryCity = document.getElementById('checkout-city').value.trim();
+    const chosenPayment = form.querySelector('input[name="paymentMethod"]:checked');
+    const paymentLabel = chosenPayment ? chosenPayment.value : 'Pay on Delivery';
+
+    // Empty the cart after placing the demo order and fill the confirmation text safely
+    // Очищаем корзину после подтверждения демо-заказа и безопасно подставляем текст подтверждения
+    clearCart();
+    renderCheckoutSummary();
+    if (errorBox) errorBox.classList.add('d-none');
+
+    document.getElementById('confirm-name').textContent = customerName;
+    document.getElementById('confirm-city').textContent = deliveryCity;
+    document.getElementById('confirm-payment').textContent = paymentLabel;
+
+    form.classList.add('d-none');
+    confirmation.classList.remove('d-none');
+    confirmation.focus();
+  });
+}
+
 // Use one click listener on document to handle Add, Remove, and Clear buttons dynamically
 // Один обработчик кликов на document (делегирование) для кнопок добавления, удаления и очистки
 document.addEventListener('click', (event) => {
@@ -205,9 +284,13 @@ document.addEventListener('change', async (event) => {
   }
 });
 
-// Run on page load to sync the navbar badge and draw the cart if we are on /cart
-// Запускается при загрузке страницы: обновляет счётчик в шапке и рисует корзину на /cart
+// Run on page load to sync the navbar badge and initialize cart or checkout widgets
+// Запускается при загрузке страницы: обновляет счётчик и инициализирует корзину или чекаут
 updateCartCount();
 if (document.getElementById('cart-items')) {
   renderCart();
+}
+if (document.getElementById('checkout-summary')) {
+  renderCheckoutSummary();
+  setupCheckoutForm();
 }
