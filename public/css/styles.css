@@ -266,6 +266,7 @@ textarea:focus-visible {
 /* Notebook styling for accessible Bootstrap forms, fieldsets, and status alerts
    Стилизация доступных форм Bootstrap, fieldset и уведомлений в тетрадном стиле */
 .sketch-fieldset {
+  min-width: 0;
   border: var(--border-ink-thin);
   border-radius: var(--radius-sm);
   padding: var(--space-3);

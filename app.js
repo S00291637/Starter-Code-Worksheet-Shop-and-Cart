@@ -41,9 +41,9 @@ app.engine(
 app.set('view engine', 'hbs');
 app.set('views', 'views');
 
-// Serve static files (CSS, JS, images) from the public folder
-// Раздаём статические файлы (CSS, JS, картинки) из папки public
-app.use(express.static('public'));
+// Serve static files (CSS, JS, images) from the public folder with a 1-day browser cache
+// Раздаём статические файлы (CSS, JS, картинки) из папки public с кэшированием на 1 день
+app.use(express.static('public', { maxAge: '1d' }));
 
 // Parse form data sent through HTML POST requests
 // Разбираем данные, отправленные из HTML-форм методом POST

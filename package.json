@@ -4,10 +4,17 @@
   "description": "Bean & Brew — Responsive mobile-first specialty coffee and brewing gear web store (ATU Sligo Web Design & Development 2026)",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js"
+    "start": "node app.js",
+    "minify:css": "cleancss -o public/dist/styles.min.css public/css/styles.css",
+    "minify:js": "terser public/js/cart.js -o public/dist/cart.min.js --compress --mangle",
+    "build": "npm run minify:css && npm run minify:js"
   },
   "dependencies": {
     "express": "^5.2.1",
     "express-handlebars": "^9.0.1"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "terser": "^5.46.0"
   }
 }
